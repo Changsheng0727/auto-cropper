@@ -1,91 +1,127 @@
-# Gansu Auto Cropper
+# Auto Cropper
 
-把甘肃县区整幅 GeoTIFF 影像批量裁剪成 `512x512` PNG 切片，并按“市州 / 县区”目录分组输出。
+This project batch-crops GeoTIFF imagery into fixed-size PNG tiles and groups the outputs by administrative region.
 
-## 功能
+The current examples use Gansu Province because that was the first production dataset, but the workflow is not limited to Gansu. You can use it for any province, city, county set, or custom region as long as you provide:
 
-- 批量读取整县 GeoTIFF：例如 `gansu_001_5m_clipped.tif`
-- 按固定尺寸切成 PNG 小图，默认 `512x512`
-- 自动跳过全黑切片
-- 从县界 DBF 属性中读取市州归属，并按市州分目录
-- 为每个县区生成 `tiles_manifest.json`
-- 生成批处理状态表 `batch_crop_status.csv` 和汇总文件 `batch_crop_summary.json`
-- 支持断点跳过：已有 manifest 和 PNG 时默认不重复裁剪
+- A folder of source GeoTIFF images
+- A CSV that maps each region ID to the corresponding TIFF name
+- DBF boundary attributes that contain the upper-level administrative grouping
+- An output folder
 
-## 目录结构
+## Features
+
+- Batch split GeoTIFF files into PNG tiles, default `512x512`
+- Skip fully black tiles automatically
+- Group output folders by city, prefecture, or another upper-level administrative unit
+- Generate one `tiles_manifest.json` per region
+- Generate batch status and summary files
+- Skip already completed regions by default, so reruns are safe
+- Use Gansu Province as an example dataset, while keeping the pipeline reusable for other regions
+
+## Project Structure
 
 ```text
-gansu-auto-cropper/
+auto-cropper/
   src/gansu_cropper/
-    batch.py          # 批量调度
-    cli.py            # 命令行入口
-    dbf.py            # 轻量 DBF 读取
-    tile_splitter.py  # 单幅 TIFF 切片
+    batch.py          # Batch orchestration
+    cli.py            # Command-line entry point
+    dbf.py            # Lightweight DBF reader
+    tile_splitter.py  # Single GeoTIFF tiling logic
   configs/
     gansu.example.json
   scripts/
     run_gansu_example.ps1
 ```
 
-## 安装依赖
+Note: module and example config names still contain `gansu` because this project was first built from a Gansu dataset. The logic itself is generic.
+
+## Install
 
 ```powershell
-cd path\to\gansu-auto-cropper
+cd path\to\auto-cropper
 python -m pip install -r requirements.txt
 ```
 
-## 运行
+## Configure Paths
 
-本项目不内置任何固定磁盘路径。运行前必须先把示例配置复制成自己的本地配置，并修改里面所有 `CHANGE_ME` 路径：
+This project does not include fixed local disk paths. Before running, copy the example config and edit every `CHANGE_ME` value.
 
 ```powershell
 copy configs\gansu.example.json configs\gansu.local.json
 notepad configs\gansu.local.json
 ```
 
-然后运行：
+Example config fields:
+
+```json
+{
+  "input_dir": "CHANGE_ME/path/to/source_geotiffs",
+  "estimate_csv": "CHANGE_ME/path/to/region_estimate.csv",
+  "dbf_dir": "CHANGE_ME/path/to/split_boundaries",
+  "output_root": "CHANGE_ME/path/to/output_tiles",
+  "province_name": "YourProvinceOrRegionName",
+  "tile_size": 512
+}
+```
+
+For another province or region, create your own local config with the same fields and point them to your data.
+
+## Run
+
+Run with a config file:
 
 ```powershell
 python -m gansu_cropper.cli --config configs\gansu.local.json
 ```
 
-也可以不使用配置文件，直接传入路径：
+Or pass paths directly:
 
 ```powershell
 python -m gansu_cropper.cli `
-  --input-dir path\to\gansu_5m_whole_downloads `
-  --estimate-csv path\to\gansu_5m_county_estimate.csv `
-  --dbf-dir path\to\split_counties_fixed `
-  --output-root path\to\output\gansu_512x512_by_city
+  --input-dir path\to\source_geotiffs `
+  --estimate-csv path\to\region_estimate.csv `
+  --dbf-dir path\to\split_boundaries `
+  --output-root path\to\output_tiles
 ```
 
-只跑指定县区：
+Run selected region IDs only:
 
 ```powershell
 python -m gansu_cropper.cli --config configs\gansu.local.json --only 1,8,71
 ```
 
-强制重跑：
+Force rerun:
 
 ```powershell
 python -m gansu_cropper.cli --config configs\gansu.local.json --redo
 ```
 
-## 输出
+## Output
 
-默认输出结构：
+Example output structure:
 
 ```text
-path\to\output\gansu_512x512_by_city/
-  酒泉市/
-    001_阿克塞哈萨克族自治县/
-      GanSu-阿克塞哈萨克族自治县-0-0.png
+path\to\output_tiles/
+  UpperLevelRegion/
+    001_RegionName/
+      YourProvinceOrRegionName-RegionName-0-0.png
       tiles_manifest.json
   _logs/
   batch_crop_status.csv
   batch_crop_summary.json
 ```
 
-## 注意
+For non-Gansu datasets, the folder names come from your DBF attributes and CSV records.
 
-GeoTIFF 和 PNG 结果体积很大，不应提交到 Git。仓库中的 `.gitignore` 已排除常见数据、日志和输出目录。
+## Notes
+
+GeoTIFF and PNG outputs can be very large. Do not commit generated imagery, logs, or local data to Git. The repository `.gitignore` excludes common raster, GIS, log, and output files.
+
+## Feedback and Contact
+
+If you run into a problem, please open a GitHub issue. You can also contact me by email:
+
+`2821452633@qq.com`
+
+如果使用过程中遇到问题，欢迎在 GitHub Issues 中提出，也可以通过上面的邮箱联系我。

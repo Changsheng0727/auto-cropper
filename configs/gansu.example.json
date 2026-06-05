@@ -1,7 +1,8 @@
 {
-  "input_dir": "CHANGE_ME/path/to/gansu_5m_whole_downloads",
-  "estimate_csv": "CHANGE_ME/path/to/gansu_5m_county_estimate.csv",
-  "dbf_dir": "CHANGE_ME/path/to/split_counties_fixed",
-  "output_root": "CHANGE_ME/path/to/output/gansu_512x512_by_city",
+  "input_dir": "CHANGE_ME/path/to/source_geotiffs",
+  "estimate_csv": "CHANGE_ME/path/to/region_estimate.csv",
+  "dbf_dir": "CHANGE_ME/path/to/split_boundaries",
+  "output_root": "CHANGE_ME/path/to/output_tiles",
+  "province_name": "YourProvinceOrRegionName",
   "tile_size": 512
 }

@@ -58,7 +58,7 @@ def save_png(tile_array: np.ndarray, save_path: Path) -> None:
 def split_tiff_to_png(
     input_tiff: Path,
     output_folder: Path,
-    province_name: str = "GanSu",
+    province_name: str = "Region",
     area_name: str = "unknown",
     tile_size: int = 512,
     clean: bool = False,

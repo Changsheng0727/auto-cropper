@@ -88,6 +88,7 @@ def run_batch(
     estimate_csv: Path,
     dbf_dir: Path,
     output_root: Path,
+    province_name: str = "Region",
     tile_size: int = 512,
     only: set[int] | None = None,
     limit: int = 0,
@@ -130,7 +131,7 @@ def run_batch(
                 split_tiff_to_png(
                     input_tiff=input_tiff,
                     output_folder=output_folder,
-                    province_name="GanSu",
+                    province_name=province_name,
                     area_name=task.county,
                     tile_size=tile_size,
                     clean=True,
