@@ -1,5 +1,7 @@
 # Auto Cropper
 
+[English](README.md) | [中文](README.zh-CN.md)
+
 This project batch-crops GeoTIFF imagery into fixed-size PNG tiles and groups the outputs by administrative region.
 
 The current examples use Gansu Province because that was the first production dataset, but the workflow is not limited to Gansu. You can use it for any province, city, county set, or custom region as long as you provide:
@@ -123,5 +125,3 @@ GeoTIFF and PNG outputs can be very large. Do not commit generated imagery, logs
 If you run into a problem, please open a GitHub issue. You can also contact me by email:
 
 `2821452633@qq.com`
-
-如果使用过程中遇到问题，欢迎在 GitHub Issues 中提出，也可以通过上面的邮箱联系我。
