@@ -7,12 +7,6 @@ from pathlib import Path
 from .batch import run_batch
 
 
-DEFAULT_INPUT_DIR = Path(r"E:\yanjiusheng\gansu_5m_whole_downloads")
-DEFAULT_ESTIMATE_CSV = Path(r"E:\yanjiusheng\gansu_arcgis_ready\gansu_5m_county_estimate.csv")
-DEFAULT_DBF_DIR = Path(r"E:\yanjiusheng\gansu_arcgis_ready\split_counties_fixed")
-DEFAULT_OUTPUT_ROOT = Path(r"D:\clinic\gansu_512x512_by_city")
-
-
 def parse_only(value: str) -> set[int] | None:
     if not value.strip():
         return None
@@ -23,6 +17,13 @@ def load_config(path: Path) -> dict[str, object]:
     if not path:
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def path_setting(parser: argparse.ArgumentParser, args_value: Path | None, config: dict[str, object], key: str) -> Path:
+    value = args_value or config.get(key)
+    if not value:
+        parser.error(f"Missing required path: --{key.replace('_', '-')} or config field '{key}'")
+    return Path(value)
 
 
 def main() -> None:
@@ -40,10 +41,10 @@ def main() -> None:
 
     config = load_config(args.config) if args.config else {}
     run_batch(
-        input_dir=args.input_dir or Path(config.get("input_dir", DEFAULT_INPUT_DIR)),
-        estimate_csv=args.estimate_csv or Path(config.get("estimate_csv", DEFAULT_ESTIMATE_CSV)),
-        dbf_dir=args.dbf_dir or Path(config.get("dbf_dir", DEFAULT_DBF_DIR)),
-        output_root=args.output_root or Path(config.get("output_root", DEFAULT_OUTPUT_ROOT)),
+        input_dir=path_setting(parser, args.input_dir, config, "input_dir"),
+        estimate_csv=path_setting(parser, args.estimate_csv, config, "estimate_csv"),
+        dbf_dir=path_setting(parser, args.dbf_dir, config, "dbf_dir"),
+        output_root=path_setting(parser, args.output_root, config, "output_root"),
         tile_size=args.tile_size or int(config.get("tile_size", 512)),
         only=parse_only(args.only),
         limit=args.limit,

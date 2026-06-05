@@ -30,33 +30,45 @@ gansu-auto-cropper/
 ## 安装依赖
 
 ```powershell
-cd E:\yanjiusheng\gansu-auto-cropper
-E:\Python312\python.exe -m pip install -r requirements.txt
+cd path\to\gansu-auto-cropper
+python -m pip install -r requirements.txt
 ```
 
 ## 运行
 
-使用当前机器上的默认路径：
+本项目不内置任何固定磁盘路径。运行前必须先把示例配置复制成自己的本地配置，并修改里面所有 `CHANGE_ME` 路径：
 
 ```powershell
-cd E:\yanjiusheng\gansu-auto-cropper
-E:\Python312\python.exe -m gansu_cropper.cli `
-  --input-dir E:\yanjiusheng\gansu_5m_whole_downloads `
-  --estimate-csv E:\yanjiusheng\gansu_arcgis_ready\gansu_5m_county_estimate.csv `
-  --dbf-dir E:\yanjiusheng\gansu_arcgis_ready\split_counties_fixed `
-  --output-root D:\clinic\gansu_512x512_by_city
+copy configs\gansu.example.json configs\gansu.local.json
+notepad configs\gansu.local.json
+```
+
+然后运行：
+
+```powershell
+python -m gansu_cropper.cli --config configs\gansu.local.json
+```
+
+也可以不使用配置文件，直接传入路径：
+
+```powershell
+python -m gansu_cropper.cli `
+  --input-dir path\to\gansu_5m_whole_downloads `
+  --estimate-csv path\to\gansu_5m_county_estimate.csv `
+  --dbf-dir path\to\split_counties_fixed `
+  --output-root path\to\output\gansu_512x512_by_city
 ```
 
 只跑指定县区：
 
 ```powershell
-E:\Python312\python.exe -m gansu_cropper.cli --only 1,8,71
+python -m gansu_cropper.cli --config configs\gansu.local.json --only 1,8,71
 ```
 
 强制重跑：
 
 ```powershell
-E:\Python312\python.exe -m gansu_cropper.cli --redo
+python -m gansu_cropper.cli --config configs\gansu.local.json --redo
 ```
 
 ## 输出
@@ -64,7 +76,7 @@ E:\Python312\python.exe -m gansu_cropper.cli --redo
 默认输出结构：
 
 ```text
-D:\clinic\gansu_512x512_by_city/
+path\to\output\gansu_512x512_by_city/
   酒泉市/
     001_阿克塞哈萨克族自治县/
       GanSu-阿克塞哈萨克族自治县-0-0.png
