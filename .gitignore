@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Large geospatial rasters and generated tiles
+*.tif
+*.tiff
+*.vrt
+*.png
+*.jpg
+*.jpeg
+
+# Shapefile / geodatabase data
+*.shp
+*.shx
+*.dbf
+*.sbn
+*.sbx
+*.prj
+*.cpg
+*.gdb/
+*.zip
+
+# Runtime outputs
+_logs/
+logs/
+output/
+outputs/
+data/
+batch_crop_status.csv
+batch_crop_summary.json
+tiles_manifest.json
+
+# Local config
+configs/*.local.json

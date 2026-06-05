@@ -1,0 +1,7 @@
+{
+  "input_dir": "E:/yanjiusheng/gansu_5m_whole_downloads",
+  "estimate_csv": "E:/yanjiusheng/gansu_arcgis_ready/gansu_5m_county_estimate.csv",
+  "dbf_dir": "E:/yanjiusheng/gansu_arcgis_ready/split_counties_fixed",
+  "output_root": "D:/clinic/gansu_512x512_by_city",
+  "tile_size": 512
+}
