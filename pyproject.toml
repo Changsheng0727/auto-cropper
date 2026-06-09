@@ -16,9 +16,10 @@ dependencies = [
 [project.optional-dependencies]
 autolabel = [
   "opencv-python>=4.9",
-  "segment-anything @ git+https://github.com/facebookresearch/segment-anything.git",
+  "segment-anything>=1.0",
   "torch>=2.1",
-  "transformers>=4.50",
+  "torchvision>=0.16",
+  "transformers>=4.50,<5",
 ]
 
 [project.scripts]

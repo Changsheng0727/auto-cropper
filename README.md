@@ -128,7 +128,12 @@ Install the optional dependencies:
 python -m pip install -r requirements-autolabel.txt
 ```
 
-If you want GPU acceleration, install the PyTorch build that matches your CUDA version first.
+If you want GPU acceleration, install the PyTorch and TorchVision builds that match your CUDA version first. For example, CUDA 12.1 on Windows:
+
+```powershell
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+python -m pip install -r requirements-autolabel.txt
+```
 
 Prepare a local config:
 
@@ -170,7 +175,7 @@ You can also run a small test batch first:
 python scripts\auto_label_to_labelme.py --config configs\auto_label.local.json --max-images 10
 ```
 
-The script uses [GroundingDINO support in Hugging Face Transformers](https://huggingface.co/docs/transformers/model_doc/grounding-dino) and [Meta Segment Anything](https://github.com/facebookresearch/segment-anything). Download a SAM checkpoint, for example `sam_vit_b_01ec64.pth`, and set `sam_checkpoint` to its local path.
+The script uses [GroundingDINO support in Hugging Face Transformers](https://huggingface.co/docs/transformers/model_doc/grounding-dino) and [Meta Segment Anything](https://github.com/facebookresearch/segment-anything). Download a SAM checkpoint, for example `sam_vit_b_01ec64.pth`, and set `sam_checkpoint` to its local path. For 512x512 imagery and a 6 GB GPU, `sam_vit_b_01ec64.pth` is the recommended starting point.
 
 ## Notes
 

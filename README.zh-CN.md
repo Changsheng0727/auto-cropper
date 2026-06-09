@@ -128,7 +128,12 @@ path\to\output_tiles/
 python -m pip install -r requirements-autolabel.txt
 ```
 
-如果你希望使用 GPU 加速，请先安装与你 CUDA 版本匹配的 PyTorch。
+如果你希望使用 GPU 加速，请先安装与你 CUDA 版本匹配的 PyTorch 和 TorchVision。例如 Windows + CUDA 12.1：
+
+```powershell
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+python -m pip install -r requirements-autolabel.txt
+```
 
 复制并修改自动标注配置：
 
@@ -170,7 +175,7 @@ python scripts\auto_label_to_labelme.py --config configs\auto_label.local.json
 python scripts\auto_label_to_labelme.py --config configs\auto_label.local.json --max-images 10
 ```
 
-该脚本使用 [Hugging Face Transformers 中的 GroundingDINO 支持](https://huggingface.co/docs/transformers/model_doc/grounding-dino) 和 [Meta Segment Anything](https://github.com/facebookresearch/segment-anything)。请先下载 SAM checkpoint，例如 `sam_vit_b_01ec64.pth`，然后把 `sam_checkpoint` 设置为本机路径。
+该脚本使用 [Hugging Face Transformers 中的 GroundingDINO 支持](https://huggingface.co/docs/transformers/model_doc/grounding-dino) 和 [Meta Segment Anything](https://github.com/facebookresearch/segment-anything)。请先下载 SAM checkpoint，例如 `sam_vit_b_01ec64.pth`，然后把 `sam_checkpoint` 设置为本机路径。对于 `512x512` 图像和 6GB 显存，建议优先使用 `sam_vit_b_01ec64.pth`。
 
 ## 注意事项
 
