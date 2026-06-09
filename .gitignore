@@ -38,3 +38,8 @@ tiles_manifest.json
 
 # Local config
 configs/*.local.json
+
+# Optional auto-label model checkpoints
+*.pth
+*.pt
+*.safetensors

@@ -1,0 +1,34 @@
+{
+  "image_dir": "CHANGE_ME/path/to/output_tiles",
+  "output_dir": "",
+  "labels": [
+    {
+      "name": "building",
+      "prompt": "building"
+    },
+    {
+      "name": "road",
+      "prompt": "road"
+    },
+    {
+      "name": "water",
+      "prompt": "water"
+    },
+    {
+      "name": "farmland",
+      "prompt": "farmland"
+    }
+  ],
+  "recursive": true,
+  "dino_model": "IDEA-Research/grounding-dino-tiny",
+  "sam_checkpoint": "CHANGE_ME/path/to/sam_vit_b_01ec64.pth",
+  "sam_model_type": "vit_b",
+  "device": "auto",
+  "box_threshold": 0.35,
+  "text_threshold": 0.25,
+  "min_mask_area": 64,
+  "max_images": 0,
+  "overwrite": false,
+  "write_empty": false,
+  "include_image_data": false
+}

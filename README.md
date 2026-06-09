@@ -116,6 +116,62 @@ path\to\output_tiles/
 
 For non-Gansu datasets, the folder names come from your DBF attributes and CSV records.
 
+## Optional Auto-Labeling for LabelMe
+
+This project also includes an optional auto-labeling helper that uses GroundingDINO-style text prompts for detection and SAM for mask generation, then writes native LabelMe JSON files next to the images.
+
+Use it as a first-pass pre-labeling tool. The generated polygons should still be checked and corrected in LabelMe before you use them as final training data.
+
+Install the optional dependencies:
+
+```powershell
+python -m pip install -r requirements-autolabel.txt
+```
+
+If you want GPU acceleration, install the PyTorch build that matches your CUDA version first.
+
+Prepare a local config:
+
+```powershell
+copy configs\auto_label.example.json configs\auto_label.local.json
+notepad configs\auto_label.local.json
+```
+
+Important fields:
+
+`name` is the class name written to LabelMe. `prompt` is the text sent to the detector; English prompts usually work best.
+
+```json
+{
+  "image_dir": "CHANGE_ME/path/to/output_tiles",
+  "labels": [
+    {
+      "name": "building",
+      "prompt": "building"
+    },
+    {
+      "name": "road",
+      "prompt": "road"
+    }
+  ],
+  "sam_checkpoint": "CHANGE_ME/path/to/sam_vit_b_01ec64.pth"
+}
+```
+
+Run auto-labeling:
+
+```powershell
+python scripts\auto_label_to_labelme.py --config configs\auto_label.local.json
+```
+
+You can also run a small test batch first:
+
+```powershell
+python scripts\auto_label_to_labelme.py --config configs\auto_label.local.json --max-images 10
+```
+
+The script uses [GroundingDINO support in Hugging Face Transformers](https://huggingface.co/docs/transformers/model_doc/grounding-dino) and [Meta Segment Anything](https://github.com/facebookresearch/segment-anything). Download a SAM checkpoint, for example `sam_vit_b_01ec64.pth`, and set `sam_checkpoint` to its local path.
+
 ## Notes
 
 GeoTIFF and PNG outputs can be very large. Do not commit generated imagery, logs, or local data to Git. The repository `.gitignore` excludes common raster, GIS, log, and output files.
