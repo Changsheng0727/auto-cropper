@@ -186,3 +186,11 @@ GeoTIFF and PNG outputs can be very large. Do not commit generated imagery, logs
 If you run into a problem, please open a GitHub issue. You can also contact me by email:
 
 `2821452633@qq.com`
+
+
+## License
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+This project is licensed under the MIT + NO CLAUDE License (MITNC-1.0). See [LICENSE](LICENSE) for details.
+
